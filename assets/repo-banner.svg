@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Kinetic Modern Web v1.2 — Platform-Native Motion, Anti-Boring OKLCH Design System, and Code-Level Audit Gate">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0d1424"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="84%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.85"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas & Atmospheric Depth -->
+  <rect width="1280" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glowCyan)"/>
+  <rect width="1280" height="360" rx="20" fill="url(#glowAmber)"/>
+  <rect x="0.5" y="0.5" width="1279" height="359" rx="19.5" fill="none" stroke="#e2e8f0" stroke-opacity="0.12"/>
+
+  <!-- Top Specular Highlight -->
+  <line x1="24" y1="1.5" x2="1256" y2="1.5" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+
+  <!-- Left Editorial Block -->
+  <g transform="translate(56, 52)">
+    <!-- Index Pill -->
+    <rect x="0" y="0" width="236" height="28" rx="14" fill="#38bdf8" fill-opacity="0.10" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <circle cx="16" cy="14" r="3.5" fill="#38bdf8"/>
+    <text x="28" y="18.5" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2">00 / AGENT SKILL · v1.2.0</text>
+
+    <!-- Title -->
+    <text x="0" y="88" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2">Kinetic Modern Web</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="128" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif" font-size="18" font-weight="400">Google Modern Web Guidance 1.0  +  Anti-Boring OKLCH System  +  Code Audit Gate</text>
+
+    <!-- Capability Tags -->
+    <g transform="translate(0, 164)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+      <rect x="0" y="0" width="136" height="30" rx="8" fill="#1e293b" stroke="#e2e8f0" stroke-opacity="0.14"/>
+      <text x="68" y="19.5" text-anchor="middle" fill="#e2e8f0">View Transitions</text>
+
+      <rect x="148" y="0" width="150" height="30" rx="8" fill="#1e293b" stroke="#e2e8f0" stroke-opacity="0.14"/>
+      <text x="223" y="19.5" text-anchor="middle" fill="#e2e8f0">Scroll-Driven CSS</text>
+
+      <rect x="310" y="0" width="128" height="30" rx="8" fill="#1e293b" stroke="#e2e8f0" stroke-opacity="0.14"/>
+      <text x="374" y="19.5" text-anchor="middle" fill="#e2e8f0">3-Tier OKLCH</text>
+
+      <rect x="450" y="0" width="132" height="30" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="516" y="19.5" text-anchor="middle" fill="#7dd3fc">11 Audit Rules</text>
+    </g>
+
+    <!-- Bottom Telemetry Strip -->
+    <g transform="translate(0, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#64748b">
+      <text x="0" y="14">ANTIGRAVITY  ·  CLAUDE CODE  ·  CODEX  ·  CURSOR  ·  GEMINI CLI</text>
+    </g>
+  </g>
+
+  <!-- Right Architecture Pipeline Schematic -->
+  <g transform="translate(740, 48)">
+    <rect x="0" y="0" width="484" height="264" rx="16" fill="#0f172a" fill-opacity="0.88" stroke="#e2e8f0" stroke-opacity="0.12"/>
+    <text x="22" y="30" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1">4-STAGE REVIEW &amp; GENERATION PIPELINE</text>
+    <line x1="22" y1="42" x2="462" y2="42" stroke="#e2e8f0" stroke-opacity="0.08"/>
+
+    <!-- Signal Curve -->
+    <path d="M 118 96 C 175 96, 175 96, 232 96 M 342 96 C 380 96, 380 184, 342 184 M 232 184 C 175 184, 175 184, 118 184" fill="none" stroke="url(#accentLine)" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- Node 01 -->
+    <g transform="translate(22, 64)">
+      <rect width="190" height="64" rx="10" fill="#1e293b" stroke="#e2e8f0" stroke-opacity="0.16"/>
+      <text x="14" y="24" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">01. INTENT &amp; MWG</text>
+      <text x="14" y="46" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">208 Baseline Guides</text>
+    </g>
+
+    <!-- Node 02 -->
+    <g transform="translate(252, 64)">
+      <rect width="210" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55"/>
+      <text x="14" y="24" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">02. DESIGN SYSTEM</text>
+      <text x="14" y="46" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">OKLCH + Anti-Template</text>
+    </g>
+
+    <!-- Node 03 -->
+    <g transform="translate(252, 152)">
+      <rect width="210" height="64" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-opacity="0.55"/>
+      <text x="14" y="24" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">03. CODE AUDIT GATE</text>
+      <text x="14" y="46" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">audit-ui.mjs (file:line)</text>
+    </g>
+
+    <!-- Node 04 -->
+    <g transform="translate(22, 152)">
+      <rect width="190" height="64" rx="10" fill="#1e293b" stroke="#34d399" stroke-opacity="0.45"/>
+      <text x="14" y="24" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">04. VERIFY &amp; EVOLVE</text>
+      <text x="14" y="46" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Browser QA + SemVer</text>
+    </g>
+
+    <!-- Footer status -->
+    <text x="22" y="244" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">DISABLE_TELEMETRY=1  ·  ZERO NODE_MODULES BLOAT  ·  OFFLINE READY</text>
+  </g>
+</svg>
