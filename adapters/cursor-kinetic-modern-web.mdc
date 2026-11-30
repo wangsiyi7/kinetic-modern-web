@@ -1,0 +1,11 @@
+---
+description: 使用 Google Chrome Modern Web Guidance 1.0 与反呆滞 OKLCH/Bento/动效偏好构建高质感现代 Web 界面，严禁输出静态纯白底黑字 HTML。
+globs: *.html, *.css, *.scss, *.js, *.ts, *.jsx, *.tsx, *.vue, *.svelte
+alwaysApply: false
+---
+
+# Kinetic Modern Web（Cursor 规则适配器）
+
+1. 先读取 `.agents/skills/kinetic-modern-web/SKILL.md`（或 `~/.cursor/skills/kinetic-modern-web/SKILL.md` / `~/.gemini/config/skills/kinetic-modern-web/SKILL.md`），以及 `preferences/aesthetic-preferences.yaml` 和 `preferences/anti-boring-design-system.md`。
+2. 编写 HTML/CSS/JS 组件前，先用英文能力词调用 `scripts/mwg.ps1 search "<2-5 word capability>"`（Windows）或 `scripts/mwg.sh search "<2-5 word capability>"`（Unix）与 `retrieve "<ids>"`（离线时读取 `references/modern-web-platform-reference.md`）。
+3. 强制落实三层 `oklch()` 表面 Token（`assets/kinetic-tokens.css`）、非对称 Bento / 粘性滚屏 / 编辑型索引栏布局、`clamp()` 流式排版、原生 View Transitions 与 `@supports` 保护的滚动驱动动画、交互式 SVG/3D 视觉载体，并保持零 Emoji 界面。

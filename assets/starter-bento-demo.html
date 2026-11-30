@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic Modern Web — 黄金参考样板页</title>
+  <link rel="stylesheet" href="./kinetic-tokens.css" />
+  <style>
+    @layer components {
+      .scroll-bar {
+        display: none;
+        position: fixed;
+        inset: 0 0 auto 0;
+        block-size: 3px;
+        background: linear-gradient(90deg, var(--s-accent), var(--s-accent-alt));
+        transform-origin: 0 50%;
+        z-index: 50;
+      }
+      @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .scroll-bar {
+            display: block;
+            animation: progress-x linear both;
+            animation-timeline: scroll(root block);
+          }
+        }
+      }
+      @keyframes progress-x {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+      }
+
+      .grain-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.024;
+        z-index: 40;
+      }
+
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--p-space-sm);
+        padding-block-end: var(--p-space-lg);
+        border-block-end: 1px solid var(--s-border-subtle);
+        margin-block-end: var(--p-space-lg);
+      }
+
+      .btn-action {
+        appearance: none;
+        background: var(--s-bg-elevated);
+        color: var(--s-ink-primary);
+        border: 1px solid var(--s-border-strong);
+        border-radius: 999px;
+        padding: 0.5rem 1rem;
+        font-family: var(--s-font-mono);
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: border-color 200ms ease, transform 200ms ease;
+      }
+      .btn-action:hover {
+        border-color: var(--s-accent);
+        transform: translateY(-1px);
+      }
+
+      .schematic-svg {
+        inline-size: 100%;
+        block-size: auto;
+        margin-block-start: var(--p-space-md);
+        border-radius: var(--s-radius-md);
+        background: color-mix(in oklch, var(--s-bg-canvas) 65%, transparent);
+        border: 1px solid var(--s-border-subtle);
+      }
+
+      .metric-big {
+        font-family: var(--s-font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(2rem, 3vw + 1rem, 3.2rem);
+        font-weight: 700;
+        color: var(--s-accent);
+        line-height: 1;
+        margin-block: var(--p-space-sm);
+      }
+
+      .slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        font-family: var(--s-font-mono);
+        font-size: 0.78rem;
+        color: var(--s-ink-muted);
+      }
+
+      details.spec-drawer {
+        margin-block-start: var(--p-space-md);
+        border-block-start: 1px solid var(--s-border-subtle);
+        padding-block-start: var(--p-space-sm);
+      }
+      details.spec-drawer summary {
+        cursor: pointer;
+        font-family: var(--s-font-mono);
+        font-size: 0.85rem;
+        color: var(--s-ink-muted);
+      }
+      details.spec-drawer .drawer-body {
+        padding-block-start: var(--p-space-sm);
+      }
+      @supports (interpolate-size: allow-keywords) {
+        details.spec-drawer::details-content {
+          overflow: clip;
+          block-size: 0;
+          opacity: 0;
+          transition:
+            block-size 320ms var(--p-ease-out-expo),
+            opacity 220ms ease,
+            content-visibility 320ms allow-discrete;
+        }
+        details.spec-drawer[open]::details-content {
+          block-size: auto;
+          opacity: 1;
+        }
+      }
+
+      dialog.kinetic-dialog {
+        background: var(--s-bg-elevated);
+        color: var(--s-ink-primary);
+        border: 1px solid var(--s-border-strong);
+        border-radius: var(--s-radius-lg);
+        padding: var(--p-space-lg);
+        max-inline-size: 520px;
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+        transition: opacity 240ms var(--p-ease-out-expo), transform 240ms var(--p-ease-out-expo), overlay 240ms allow-discrete, display 240ms allow-discrete;
+      }
+      dialog.kinetic-dialog[open] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      @starting-style {
+        dialog.kinetic-dialog[open] {
+          opacity: 0;
+          transform: translateY(14px) scale(0.97);
+        }
+      }
+      dialog.kinetic-dialog::backdrop {
+        background: oklch(0.08 0.02 260 / 0.6);
+        backdrop-filter: blur(8px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" aria-hidden="true"></div>
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+
+  <main class="kinetic-shell">
+    <header class="topbar stagger-in" style="--i: 0">
+      <span class="index-tag">00 / KINETIC MODERN WEB</span>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn-action" id="theme-btn" type="button">切换视觉原型（黑曜石 / 暖纸工坊）</button>
+        <button class="btn-action" id="dialog-btn" type="button">原生 &lt;dialog&gt; 演示</button>
+      </div>
+    </header>
+
+    <section class="bento-grid">
+      <article class="bento-cell span-8 stagger-in" style="--i: 1" data-interactive>
+        <span class="index-tag">01 / 交互式拓扑</span>
+        <h1>平台原生动效，告别平庸白底黑字。</h1>
+        <p style="color: var(--s-ink-muted)">
+          基于 OKLCH 感知均匀表面、View Transitions、CSS 滚动驱动时间轴与交互式 SVG 原理图构建，无需臃肿的旧式 JS 动画库。
+        </p>
+
+        <svg class="schematic-svg" viewBox="0 0 680 190" role="img" aria-label="管线拓扑图">
+          <defs>
+            <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--s-accent)" stop-opacity="0.15"/>
+              <stop offset="50%" stop-color="var(--s-accent)" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="var(--s-accent-alt)" stop-opacity="0.25"/>
+            </linearGradient>
+          </defs>
+          <path d="M 90 95 C 210 35, 290 35, 340 95 C 390 155, 470 155, 590 95" fill="none" stroke="url(#pulse)" stroke-width="2.5" stroke-dasharray="7 5">
+            <animate attributeName="stroke-dashoffset" from="48" to="0" dur="2.4s" repeatCount="indefinite"/>
+          </path>
+          <g transform="translate(40, 65)">
+            <rect width="115" height="60" rx="10" fill="var(--s-bg-elevated)" stroke="var(--s-border-strong)"/>
+            <text x="57" y="27" text-anchor="middle" fill="var(--s-accent)" font-family="monospace" font-size="11">01. INTENT</text>
+            <text x="57" y="45" text-anchor="middle" fill="var(--s-ink-primary)" font-family="sans-serif" font-size="12">MWG 检索</text>
+          </g>
+          <g transform="translate(282, 65)">
+            <rect width="115" height="60" rx="10" fill="var(--s-bg-elevated)" stroke="var(--s-accent)"/>
+            <text x="57" y="27" text-anchor="middle" fill="var(--s-accent)" font-family="monospace" font-size="11">02. TOKENS</text>
+            <text x="57" y="45" text-anchor="middle" fill="var(--s-ink-primary)" font-family="sans-serif" font-size="12">OKLCH + 级联层</text>
+          </g>
+          <g transform="translate(525, 65)">
+            <rect width="115" height="60" rx="10" fill="var(--s-bg-elevated)" stroke="var(--s-border-strong)"/>
+            <text x="57" y="27" text-anchor="middle" fill="var(--s-accent-alt)" font-family="monospace" font-size="11">03. COMPOSITOR</text>
+            <text x="57" y="45" text-anchor="middle" fill="var(--s-ink-primary)" font-family="sans-serif" font-size="12">60/120fps 合成</text>
+          </g>
+        </svg>
+      </article>
+
+      <aside class="bento-cell span-4 stagger-in" style="--i: 2" data-interactive>
+        <span class="index-tag">02 / 基准遥测</span>
+        <div class="metric-big" id="pass-rate">88.0%</div>
+        <p style="color: var(--s-ink-muted); font-size: 0.92rem;">
+          Modern Web Guidance 1.0 浏览器规范实测通过率（无引导基准为 56.0%）。
+        </p>
+        <label style="display:block;">
+          <span class="slider-header">
+            <span>实时调节强调色度</span>
+            <output id="chroma-val" for="chroma-slider" class="tabular">0.155</output>
+          </span>
+          <input id="chroma-slider" type="range" min="80" max="240" step="5" value="155" style="inline-size:100%; accent-color:var(--s-accent); margin-block-start:0.4rem;" />
+        </label>
+        <details class="spec-drawer">
+          <summary>固有尺寸折叠抽屉（interpolate-size）</summary>
+          <div class="drawer-body">
+            <p style="font-size:0.88rem; color:var(--s-ink-muted); margin:0;">
+              通过 <code>::details-content</code> 从 <code>0</code> 平滑过渡至 <code>auto</code>，无需 <code>max-height: 9999px</code> 曲线失真或 JS <code>scrollHeight</code> 强制回流。
+            </p>
+          </div>
+        </details>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="spec-dialog" closedby="any" class="kinetic-dialog">
+    <span class="index-tag">原生 TOP-LAYER 对话框</span>
+    <h2 style="margin-block-start:0.75rem;">零第三方焦点陷阱依赖</h2>
+    <p style="color: var(--s-ink-muted); font-size:0.95rem;">
+      基于原生 <code>&lt;dialog closedby="any"&gt;</code>、<code>@starting-style</code> 离散入场过渡以及顶层 <code>::backdrop</code> 背景模糊。
+    </p>
+    <form method="dialog" style="margin-block-start:1rem;">
+      <button class="btn-action" type="submit">关闭</button>
+    </form>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const toggle = () => {
+        root.dataset.theme = root.dataset.theme === 'obsidian' ? 'atelier' : 'obsidian';
+      };
+      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        toggle();
+      } else {
+        document.startViewTransition(toggle);
+      }
+    });
+
+    const dialog = document.getElementById('spec-dialog');
+    document.getElementById('dialog-btn').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    const chromaOutput = document.getElementById('chroma-val');
+    document.getElementById('chroma-slider').addEventListener('input', (e) => {
+      const c = (Number(e.target.value) / 1000).toFixed(3);
+      chromaOutput.value = c;
+      root.style.setProperty('--p-cyan-400', `oklch(0.760 ${c} 205)`);
+      root.style.setProperty('--p-vermilion-500', `oklch(0.540 ${c} 32)`);
+    });
+  </script>
+</body>
+</html>

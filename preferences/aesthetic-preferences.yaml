@@ -1,0 +1,105 @@
+# Kinetic Modern Web - 视觉与交互偏好配置
+# 修改以下任意字段即可微调默认审美，适配 Antigravity、Claude Code、Codex、Gemini CLI 与 Cursor。
+
+version: "1.2.0"
+
+canvas_policy:
+  forbid_pure_white_black: true
+  min_surface_elevation_layers: 3
+  ambient_depth:
+    subtle_svg_grain_opacity: 0.024
+    radial_ambient_glow: true
+    hairline_specular_borders: true
+  default_polarity: "context-adaptive" # 可选值: "dark-first" | "warm-paper-first" | "context-adaptive"
+
+contrast_policy:
+  body_min_ratio: 4.5
+  large_and_ui_min_ratio: 3.0
+
+surface_themes:
+  obsidian_precision:
+    canvas_oklch: "oklch(0.145 0.016 258)"
+    surface_1_oklch: "oklch(0.185 0.018 258)"
+    surface_2_oklch: "oklch(0.225 0.022 258)"
+    ink_primary_oklch: "oklch(0.945 0.010 255)"
+    ink_muted_oklch: "oklch(0.700 0.018 255)"
+    accent_primary_oklch: "oklch(0.760 0.155 205)"
+    accent_secondary_oklch: "oklch(0.785 0.160 75)"
+  warm_editorial_atelier:
+    canvas_oklch: "oklch(0.968 0.011 84)"
+    surface_1_oklch: "oklch(0.942 0.014 82)"
+    surface_2_oklch: "oklch(0.990 0.005 85)"
+    ink_primary_oklch: "oklch(0.195 0.016 260)"
+    ink_muted_oklch: "oklch(0.460 0.018 260)"
+    accent_primary_oklch: "oklch(0.540 0.180 32)"
+    accent_secondary_oklch: "oklch(0.450 0.110 235)"
+
+layout_archetypes:
+  asymmetric_bento:
+    description: "12 列非对称 Bento Grid，结合 span-7/8 交互主舞台与 span-4/5 遥测控制卡片"
+    css_class: ".bento-grid"
+  sticky_scrollytelling:
+    description: "固定 100dvh 交互舞台搭配滚动叙事章节栏"
+    css_class: ".scrolly-split"
+  editorial_index_rail:
+    description: "粘性 220px 编号索引侧栏搭配 66ch 正文与通栏交互图示"
+    css_class: ".editorial-rail"
+
+domain_defaults:
+  technical_or_3d:
+    surface_theme: "obsidian_precision"
+    layout_archetype: "asymmetric_bento"
+  longform_or_research:
+    surface_theme: "warm_editorial_atelier"
+    layout_archetype: "editorial_index_rail"
+  dashboards_or_tools:
+    surface_theme: "obsidian_precision"
+    layout_archetype: "asymmetric_bento"
+  product_or_hardware_story:
+    surface_theme: "obsidian_precision"
+    layout_archetype: "sticky_scrollytelling"
+
+layout_and_rhythm:
+  preferred_structures:
+    - "asymmetric-bento-grid"
+    - "sticky-scrollytelling-split"
+    - "editorial-index-rail-with-interactive-stage"
+  forbid_uniform_three_card_clones: true
+  use_container_queries: true
+  use_css_subgrid: true
+  prose_max_measure_ch: 66
+
+typography:
+  fluid_clamp_scale: true
+  heading_tracking: "-0.028em"
+  heading_wrap: "balance"
+  body_line_height: 1.65
+  body_wrap: "pretty"
+  numeric_alignment: "tabular-nums"
+  font_pairings:
+    technical:
+      display: "'Space Grotesk', 'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif"
+      body: "'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', system-ui, sans-serif"
+      mono: "'JetBrains Mono', 'Fira Code', ui-monospace, monospace"
+    editorial:
+      display: "'Instrument Serif', 'Newsreader', 'Songti SC', 'STSong', 'Noto Serif SC', serif"
+      body: "'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', system-ui, sans-serif"
+      mono: "'JetBrains Mono', ui-monospace, monospace"
+
+motion:
+  easing_expo_out: "cubic-bezier(0.16, 1, 0.3, 1)"
+  easing_quart_in_out: "cubic-bezier(0.76, 0, 0.24, 1)"
+  stagger_interval_ms: 55
+  prefer_scroll_driven_css: true
+  prefer_view_transitions_api: true
+  enforce_prefers_reduced_motion: true
+
+media_and_iconography:
+  forbid_emoji_clutter: true
+  prefer_interactive_svg_diagrams: true
+  enable_3d_spatial_hooks_when_relevant: true
+  index_marker_style: "01 / 02 tabular monospace"
+
+modern_web_guidance_cli:
+  disable_telemetry: true
+  default_baseline_target: "widely-available-with-progressive-enhancement"
