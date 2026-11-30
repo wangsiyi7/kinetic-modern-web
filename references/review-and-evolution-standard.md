@@ -51,13 +51,26 @@ node "C:\Users\35398\.gemini\config\skills\kinetic-modern-web\scripts\audit-ui.m
 
 ---
 
-## 二、Skill 持续进化与迭代闭环（Evolution Loop）
+## 二、Skill 自进化与持续迭代引擎（v1.3 可执行闭环）
 
-为避免本 Skill 随浏览器标准演进而过时，采用「**缺陷沉淀 -> 规则升级 -> 上游同步 -> 团队分发**」四步进化机制：
+为避免本 Skill 随浏览器标准演进而过时，项目内置了数据驱动的自进化子系统（`evolution/` + `scripts/evolve-skill.mjs` + GitHub Actions 定期巡检），将「**捕获 -> 聚合 -> 晋升 -> 回归 -> 漂移巡检**」完全工程化：
 
-1. **缺陷沉淀（Post-Mortem Capture）**：每次人工审查或浏览器验收发现 AI 反复犯错的样式/API 坑（例如某新 CSS 属性在 Safari 触发回退、某教育可视化组件交互卡顿），将其提炼为一条带「反例 + 正例 + `keepWhen` 守卫」的原子规则。
-2. **双轨固化（Doc + Code Promotion）**：
-   - 将模式写入 `references/legacy-to-modern-matrix.md` 与 `references/modern-web-platform-reference.md`；
-   - 若可静态判定，立即在 `scripts/audit-ui.mjs` 的 `LINE_RULES` 或文件级检查中新增带编号（`KMW-<DOMAIN>-NNN`）的自动规则。
-3. **上游同步（Upstream Baseline Refresh）**：定期运行 `scripts/localize-and-install.ps1`（或 `.sh`），拉取最新版 `modern-web-guidance@latest` 到本机共享缓存，自动获得最新 Baseline 指南与离线向量索引。
-4. **版本化团队分发（SemVer + GitHub Release）**：每次迭代更新 `CHANGELOG.md` 与 `preferences/aesthetic-preferences.yaml` 的 `version` 字段，提交至 GitHub 仓库；团队成员只需 `git pull` 并重新运行一键安装脚本即可全员同步升级。
+1. **规则数据化注册（`evolution/rules-registry.json`）**：新沉淀的审查规则以声明式 JSON 存储，`scripts/audit-ui.mjs` 运行时自动与内置 11 条核心规则合并生效，无需修改 JS 源码。
+2. **匿名命中账本（`evolution/pitfalls-ledger.jsonl`）**：运行 `node scripts/audit-ui.mjs <dir> --record` 时，自动追加匿名命中记录（仅含时间戳、规则 ID、类别与严重度，不记录项目路径或业务代码）。
+3. **一键晋升与自动回归（`scripts/evolve-skill.mjs`）**：
+   ```powershell
+   # 运行黄金正/反例回归测试（验证零误报 + 全规则命中 + SKILL 链接有效）
+   node scripts/evolve-skill.mjs test
+
+   # 查看进化健康报告（规则总数、高频坑位排行、上游基线版本）
+   node scripts/evolve-skill.mjs report
+
+   # 检测上游 modern-web-guidance 是否有新版发布
+   node scripts/evolve-skill.mjs check-upstream
+
+   # 将新发现的反模式直接晋升为永久规则并自动跑回归测试
+   node scripts/evolve-skill.mjs promote \
+     --id KMW-XXX-001 --severity warn --category "Modern Platform" \
+     --scope css --pattern "<regex>" --message "<问题>" --fix "<修复>"
+   ```
+4. **GitHub Actions CI 与每周上游漂移巡检（`.github/workflows/ci-and-evolution.yml`）**：每次 Push/PR 自动执行回归门禁；每周一自动比对 `evolution/upstream-state.json` 与 npm 最新版 `modern-web-guidance`，在 Actions Summary 中提示同步升级。

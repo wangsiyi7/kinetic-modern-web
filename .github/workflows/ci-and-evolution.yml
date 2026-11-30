@@ -1,0 +1,40 @@
+name: Skill CI & Upstream Evolution Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * 1' # Every Monday at 02:00 UTC
+  workflow_dispatch:
+
+jobs:
+  regression-and-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Golden Regression Suite & Registry Checks
+        run: node scripts/evolve-skill.mjs test
+
+      - name: Run Strict Self-Audit on Assets
+        run: node scripts/audit-ui.mjs assets --strict
+
+      - name: Print Evolution Health Report
+        run: node scripts/evolve-skill.mjs report
+
+      - name: Check Upstream modern-web-guidance Version Drift
+        run: |
+          DRIFT_JSON=$(node scripts/evolve-skill.mjs check-upstream)
+          echo "$DRIFT_JSON"
+          echo "### Upstream Baseline Check" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          echo "$DRIFT_JSON" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

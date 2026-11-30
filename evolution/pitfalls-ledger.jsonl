@@ -1,0 +1,3 @@
+{"timestamp":"2026-11-30T06:00:00Z","ruleId":"KMW-VIEWPORT-001","category":"Modern Layout","severity":"warn","note":"Seeded from mobile viewport clipping regression; promoted to rules-registry.json in v1.3.0"}
+{"timestamp":"2026-11-30T06:00:00Z","ruleId":"KMW-A11Y-002","category":"Accessibility","severity":"error","note":"Seeded from Vercel web-design-guidelines keyboard focus audit; promoted in v1.3.0"}
+{"timestamp":"2026-11-30T06:00:00Z","ruleId":"KMW-PERF-001","category":"Performance","severity":"warn","note":"Seeded from transition: all frame-pacing audit; promoted in v1.3.0"}

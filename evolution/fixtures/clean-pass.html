@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clean Fixture</title>
+  <style>
+    :root {
+      --s-bg-canvas: oklch(0.145 0.016 258);
+      --s-ink-primary: oklch(0.945 0.010 255);
+      --s-accent: oklch(0.760 0.155 205);
+    }
+    body {
+      min-block-size: 100dvh;
+      background: var(--s-bg-canvas);
+      color: var(--s-ink-primary);
+    }
+    button {
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--s-accent);
+      outline-offset: 3px;
+    }
+    @supports (animation-timeline: scroll()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .bar { animation: grow linear both; animation-timeline: scroll(root block); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <p>Documentation prose mentioning <code>max-height: 9999px</code> and <code>100vh</code> must not trigger false positives.</p>
+  <script>
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+        console.log('safe submit');
+      }
+    });
+  </script>
+</body>
+</html>

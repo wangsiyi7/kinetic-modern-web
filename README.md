@@ -8,10 +8,11 @@
 
 **融合 Google Chrome Modern Web Guidance 1.0、反呆滞 OKLCH 动态视觉系统与零依赖代码审查门禁的跨平台 Agent Skill**
 
-[![Version](https://img.shields.io/badge/version-1.2.0-0ea5e9?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-0ea5e9?style=flat-square)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-10b981?style=flat-square)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-334155?style=flat-square)](#快速开始30-秒接入)
-[![Audit Gate](https://img.shields.io/badge/audit--ui.mjs-11%20rules-f59e0b?style=flat-square)](#四阶段代码审查链路)
+[![Audit Gate](https://img.shields.io/badge/audit--ui.mjs-14%20rules-f59e0b?style=flat-square)](#四阶段代码审查链路)
+[![Self-Evolving](https://img.shields.io/badge/evolution-CI%20%2B%20registry-8b5cf6?style=flat-square)](#定制与持续进化闭环)
 [![Telemetry](https://img.shields.io/badge/telemetry-disabled-64748b?style=flat-square)](#快速开始30-秒接入)
 
 [快速开始](#快速开始30-秒接入) · [为什么需要它](#为什么需要三层耦合) · [多端 Agent 支持](#多端-ai-编程工具支持) · [四阶段审查链路](#四阶段代码审查链路) · [文件结构与依赖](#核心文件结构与依赖关系) · [持续进化](#定制与持续进化闭环)
@@ -154,8 +155,16 @@ kinetic-modern-web/
 │   └── repo-banner.svg                          # 仓库顶部矢量架构封面图
 ├── scripts/                                     # [可执行工具与审查门禁层]
 │   ├── mwg.ps1 / mwg.sh                         # 跨平台 CLI 封装（自动禁遥测 + 命中共享缓存）
-│   ├── audit-ui.mjs                             # 零依赖代码级静态诊断器
+│   ├── audit-ui.mjs                             # 零依赖代码级静态诊断器（动态加载 evolution/ 规则）
+│   ├── evolve-skill.mjs                         # 自进化引擎（test 回归 / report 健康报告 / check-upstream / promote 晋升）
 │   └── localize-and-install.ps1 / .sh           # 一键本地化缓存、跨工具同步与全局规则部署
+├── evolution/                                   # [数据驱动自进化层]
+│   ├── rules-registry.json                      # 声明式动态规则注册表（免改源码扩展审查规则）
+│   ├── pitfalls-ledger.jsonl                    # 匿名坑位命中账本（--record 自动追加）
+│   ├── upstream-state.json                      # 上游 modern-web-guidance 版本基线状态
+│   └── fixtures/                                # 黄金正/反例回归测试样本
+├── .github/workflows/
+│   └── ci-and-evolution.yml                     # CI 回归门禁 + 每周一上游 Baseline 漂移自动巡检
 └── adapters/
     └── cursor-kinetic-modern-web.mdc            # Cursor 项目级规则适配器
 ```
@@ -184,11 +193,21 @@ flowchart TD
 ## 定制与持续进化闭环
 
 1. **按团队或个人口味微调审美**：直接修改 [`preferences/aesthetic-preferences.yaml`](./preferences/aesthetic-preferences.yaml) 中的 `default_polarity`（`dark-first` / `warm-paper-first` / `context-adaptive`）、`surface_themes` OKLCH 色值或动效节奏。
-2. **持续进化流程**（详见 [`references/review-and-evolution-standard.md`](./references/review-and-evolution-standard.md)）：
-   - **缺陷沉淀** → 将跨浏览器坑位或高频 AI 失误补充到 `references/legacy-to-modern-matrix.md`；
-   - **规则固化** → 在 `scripts/audit-ui.mjs` 中新增 `KMW-<DOMAIN>-NNN` 确定性规则；
-   - **上游同步** → 重新运行 `scripts/localize-and-install.ps1` 刷新 `modern-web-guidance@latest` 共享缓存；
-   - **团队分发** → 更新 [`CHANGELOG.md`](./CHANGELOG.md) 并推送，成员执行 `git pull` + 一键脚本即可全员升级。
+2. **数据驱动的自进化引擎**（`evolution/` + `scripts/evolve-skill.mjs` + GitHub Actions CI，详见 [`references/review-and-evolution-standard.md`](./references/review-and-evolution-standard.md)）：
+   ```powershell
+   # 运行黄金正/反例回归测试（确保零误报 + 全部内置/进化规则准确命中）
+   node .\scripts\evolve-skill.mjs test
+
+   # 查看进化健康报告（规则总数、账本高频坑位、上游基线版本）
+   node .\scripts\evolve-skill.mjs report
+
+   # 检测上游 modern-web-guidance@latest 是否存在版本漂移
+   node .\scripts\evolve-skill.mjs check-upstream
+
+   # 一键将新发现的反模式晋升为永久规则（自动写入 rules-registry.json 并跑回归测试）
+   node .\scripts\evolve-skill.mjs promote --id KMW-XXX-001 --severity warn --category "Modern Platform" --scope css --pattern "<regex>" --message "<问题>" --fix "<修复>"
+   ```
+   仓库已内置 `.github/workflows/ci-and-evolution.yml`，每次 Push/PR 自动运行回归门禁，每周一自动检测上游 `modern-web-guidance` 版本漂移。
 
 ---
 

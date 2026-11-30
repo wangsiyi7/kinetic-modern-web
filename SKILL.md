@@ -7,7 +7,7 @@ description: >-
   结合 View Transitions、Scroll-Driven Animations 与代码级自动审查链路，拒绝机械套用模板，彻底避免静态纯白黑字。
 ---
 
-# Kinetic Modern Web（现代动效网页设计系统 v1.2）
+# Kinetic Modern Web（现代动效网页设计系统 v1.3）
 
 将 Google Chrome **Modern Web Guidance 1.0** 原生浏览器能力、**反呆滞动态视觉设计系统（Anti-Boring Visual & Motion System）**与**自动化代码级审查链路**三层耦合，确保生成的 Web 界面在平台原生性、视觉质感、无障碍合规与可维护性上达到工程级标准。
 
@@ -70,10 +70,14 @@ description: >-
 
 交付前必须执行 [review-and-evolution-standard.md](./references/review-and-evolution-standard.md) 定义的审查门禁：
 
-1. **运行代码级诊断脚本**（检测纯黑白、非法逻辑属性、未保护的 `animation-timeline`/锚点定位、缺失 `prefers-reduced-motion`、IME 风险、`:invalid`、装饰 Emoji 等）：
+1. **运行代码级诊断脚本**（自动加载内置 11 条核心规则 + `evolution/rules-registry.json` 中的动态进化规则，支持 `--record` 沉淀匿名命中账本与 `--with-mwg` 串联官方 `legacy-scan`）：
    ```powershell
    node "C:\Users\35398\.gemini\config\skills\kinetic-modern-web\scripts\audit-ui.mjs" "<目标文件或目录>"
    ```
-   对刻意保留的兼容降级代码可用 `/* kmw-keep: 原因 */` 注释豁免；老仓库扫描可附加 `--with-mwg` 串联官方 `legacy-scan`。
-2. **浏览器视觉验收**：独立 HTML 页面或本地开发服务器可通过 `browser` 子代理实测布局、主题切换与交互状态。
-3. **规范引用披露**：若本轮应用了 `modern-web-guidance` 检索结果，在回复末尾简要列出实际采用的 `<guide-id>` 及规避的陷阱（切勿凭记忆编造 ID）。
+   对刻意保留的兼容降级代码可用 `/* kmw-keep: 原因 */` 注释豁免。
+2. **自进化沉淀（发现新坑位时）**：若本轮修复了新的跨浏览器/无障碍/动效反模式，可直接通过 [evolve-skill.mjs](./scripts/evolve-skill.mjs) 将其固化为新规则并自动跑回归测试：
+   ```powershell
+   node "C:\Users\35398\.gemini\config\skills\kinetic-modern-web\scripts\evolve-skill.mjs" promote --id KMW-XXX-001 --severity warn --category "Modern Platform" --scope css --pattern "<regex>" --message "<问题>" --fix "<修复>"
+   ```
+3. **浏览器视觉验收**：独立 HTML 页面或本地开发服务器可通过 `browser` 子代理实测布局、主题切换与交互状态。
+4. **规范引用披露**：若本轮应用了 `modern-web-guidance` 检索结果，在回复末尾简要列出实际采用的 `<guide-id>` 及规避的陷阱（切勿凭记忆编造 ID）。

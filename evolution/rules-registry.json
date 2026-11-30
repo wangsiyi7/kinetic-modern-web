@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-11-30",
+  "rules": [
+    {
+      "id": "KMW-VIEWPORT-001",
+      "severity": "warn",
+      "category": "Modern Layout",
+      "scope": "css",
+      "exts": [".css", ".scss", ".html", ".vue", ".svelte"],
+      "pattern": "\\b(?:min-)?(?:height|block-size)\\s*:\\s*100vh\\b",
+      "flags": "i",
+      "message": "100vh causes mobile browser address-bar clipping/overflow jumps",
+      "fix": "Use 100dvh (dynamic viewport height) for full-screen stages and shells",
+      "addedIn": "1.3.0",
+      "source": "evolution-seed:modern-web-guidance"
+    },
+    {
+      "id": "KMW-A11Y-002",
+      "severity": "error",
+      "category": "Accessibility",
+      "scope": "css",
+      "exts": [".css", ".scss", ".html", ".vue", ".svelte"],
+      "pattern": ":focus\\s*\\{[^}]*outline\\s*:\\s*(?:none|0)\\b",
+      "flags": "i",
+      "message": "Removing :focus outline without :focus-visible breaks keyboard accessibility",
+      "fix": "Preserve :focus-visible { outline: 2px solid var(--s-accent); outline-offset: 3px; }",
+      "addedIn": "1.3.0",
+      "source": "evolution-seed:web-design-guidelines"
+    },
+    {
+      "id": "KMW-PERF-001",
+      "severity": "warn",
+      "category": "Performance",
+      "scope": "css",
+      "exts": [".css", ".scss", ".html", ".vue", ".svelte"],
+      "pattern": "\\btransition\\s*:\\s*all\\b",
+      "flags": "i",
+      "message": "transition: all animates unintended layout properties and hurts frame pacing",
+      "fix": "Transition explicit compositor-friendly properties (transform, opacity, border-color)",
+      "addedIn": "1.3.0",
+      "source": "evolution-seed:web-design-guidelines"
+    }
+  ]
+}

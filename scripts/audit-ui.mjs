@@ -14,7 +14,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SKILL_ROOT = path.resolve(__dirname, '..');
+const REGISTRY_PATH = path.join(SKILL_ROOT, 'evolution', 'rules-registry.json');
+const LEDGER_PATH = path.join(SKILL_ROOT, 'evolution', 'pitfalls-ledger.jsonl');
 
 const SUPPORTED_EXTS = new Set([
   '.html', '.htm', '.css', '.scss', '.js', '.mjs', '.cjs',
@@ -29,18 +36,20 @@ const flags = new Set(args.filter((a) => a.startsWith('--')));
 const targets = args.filter((a) => !a.startsWith('--'));
 
 if (targets.length === 0 || flags.has('--help') || flags.has('-h')) {
-  console.log(`Usage: node scripts/audit-ui.mjs <file-or-dir> [--json] [--strict] [--with-mwg]
+  console.log(`Usage: node scripts/audit-ui.mjs <file-or-dir> [--json] [--strict] [--with-mwg] [--record]
 
 Options:
   --json      Emit machine-readable JSON diagnostics
   --strict    Exit with code 1 on warnings as well as errors
-  --with-mwg  Also run modern-web-guidance legacy-scan (if cached)`);
+  --with-mwg  Also run modern-web-guidance legacy-scan (if cached)
+  --record    Append anonymized finding hits to evolution/pitfalls-ledger.jsonl`);
   process.exit(0);
 }
 
 const asJson = flags.has('--json');
 const strict = flags.has('--strict');
 const withMwg = flags.has('--with-mwg');
+const recordLedger = flags.has('--record');
 
 function collectFiles(entryPath, out = []) {
   const abs = path.resolve(entryPath);
@@ -153,6 +162,31 @@ const LINE_RULES = [
   },
 ];
 
+function loadEvolvedRules() {
+  if (!fs.existsSync(REGISTRY_PATH)) return [];
+  try {
+    const raw = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+    return (raw.rules || []).map((r) => ({
+      id: r.id,
+      severity: r.severity || 'warn',
+      category: r.category || 'Evolved',
+      scope: r.scope || 'css',
+      exts: Array.isArray(r.exts) ? r.exts : ['.css', '.scss', '.html', '.vue', '.svelte'],
+      regex: new RegExp(r.pattern, r.flags || 'i'),
+      message: r.message,
+      fix: r.fix,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+const EVOLVED_RULES = loadEvolvedRules();
+const ACTIVE_LINE_RULES = [
+  ...LINE_RULES,
+  ...EVOLVED_RULES.filter((er) => !LINE_RULES.some((lr) => lr.id === er.id)),
+];
+
 function auditFile(filePath, baseCwd) {
   const ext = path.extname(filePath).toLowerCase();
   const content = fs.readFileSync(filePath, 'utf8');
@@ -175,7 +209,7 @@ function auditFile(filePath, baseCwd) {
     const activeScript = !isMarkupDoc || inScript || openedScript || /\bon[a-z]+\s*=\s*["']/i.test(line);
 
     if (!/kmw-keep/i.test(line)) {
-      for (const rule of LINE_RULES) {
+      for (const rule of ACTIVE_LINE_RULES) {
         if (!rule.exts.includes(ext)) continue;
         if (isMarkupDoc && rule.scope === 'css' && !activeStyle) continue;
         if (isMarkupDoc && rule.scope === 'js' && !activeScript) continue;
@@ -285,17 +319,31 @@ const errors = allFindings.filter((f) => f.severity === 'error');
 const warnings = allFindings.filter((f) => f.severity === 'warn');
 const mwgScan = withMwg ? runMwgLegacyScan(targets[0]) : null;
 
+if (recordLedger && allFindings.length > 0 && fs.existsSync(path.dirname(LEDGER_PATH))) {
+  const now = new Date().toISOString();
+  const linesToAppend = allFindings.map((f) => JSON.stringify({
+    timestamp: now,
+    ruleId: f.ruleId,
+    category: f.category,
+    severity: f.severity,
+    note: `Recorded by audit-ui.mjs (${path.extname(f.file) || 'unknown'})`,
+  })).join('\n') + '\n';
+  fs.appendFileSync(LEDGER_PATH, linesToAppend, 'utf8');
+}
+
 if (asJson) {
   console.log(JSON.stringify({
     tool: 'kinetic-modern-web/audit-ui',
-    version: '1.2.0',
+    version: '1.3.0',
+    activeRules: ACTIVE_LINE_RULES.length + 3,
+    evolvedRulesLoaded: EVOLVED_RULES.length,
     filesScanned: allFiles.length,
     summary: { errors: errors.length, warnings: warnings.length },
     findings: allFindings,
     mwgLegacyScan: mwgScan,
   }, null, 2));
 } else {
-  console.log(`[kinetic-modern-web audit] Scanned ${allFiles.length} file(s): ${errors.length} error(s), ${warnings.length} warning(s)`);
+  console.log(`[kinetic-modern-web audit v1.3] Scanned ${allFiles.length} file(s) with ${ACTIVE_LINE_RULES.length + 3} rules (${EVOLVED_RULES.length} evolved): ${errors.length} error(s), ${warnings.length} warning(s)`);
   for (const f of allFindings) {
     const tag = f.severity.toUpperCase().padEnd(5, ' ');
     console.log(`  [${tag}] [${f.ruleId}] ${f.file}:${f.line} — ${f.message}`);

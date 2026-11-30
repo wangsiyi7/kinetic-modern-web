@@ -2,6 +2,20 @@
 
 All notable changes to `kinetic-modern-web` are documented in this file.
 
+## [1.3.0] - 2026-11-30
+
+### Added
+- **Data-Driven Self-Evolution Engine (`evolution/` + `scripts/evolve-skill.mjs`)**:
+  - `evolution/rules-registry.json`: Declarative rule registry dynamically loaded by `scripts/audit-ui.mjs` (seeded with 3 evolved rules: `KMW-VIEWPORT-001` `100vh` -> `100dvh`, `KMW-A11Y-002` `:focus { outline: none }`, `KMW-PERF-001` `transition: all`, bringing total active checks to 14).
+  - `evolution/pitfalls-ledger.jsonl` & `evolution/upstream-state.json`: Anonymized pitfall telemetry ledger and pinned upstream Baseline tracker.
+  - `evolution/fixtures/`: Golden positive (`clean-pass.html`) and negative (`anti-patterns-fail.html`) regression fixtures.
+  - `scripts/evolve-skill.mjs`: CLI supporting `test` (regression suite), `report` (evolution health summary), `check-upstream` (npm drift detection), and `promote` (validate regex, register new rule, update ledger, and auto-run regression suite).
+- **Automated CI & Weekly Drift Check (`.github/workflows/ci-and-evolution.yml`)**: Runs golden regression tests and strict self-audit on every push/PR, plus a weekly Monday check against `modern-web-guidance@latest`.
+
+### Changed
+- Upgraded `scripts/audit-ui.mjs` to v1.3.0 with dynamic registry loading and optional `--record` ledger telemetry.
+- Updated `SKILL.md`, `references/review-and-evolution-standard.md`, `preferences/aesthetic-preferences.yaml`, and `README.md` with the self-evolution workflow.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added
